@@ -20,4 +20,19 @@ Built with Kotlin, Jetpack Compose and Room, as a Git & GitHub team collaboratio
 - Git and GitHub (version control and pull requests)
 
 ## Screenshot
-_Coming soon. Added after the final merge._
+_Coming soon. Added after the final merge.
+
+## How to clone and run
+1. Install Git and the latest stable Android Studio.
+2. In Android Studio, choose **File > New > Project from Version Control**.
+3. Open the **GitHub** tab, select `student-records-android` and click **Clone**.
+4. Click **Trust Project** and wait for Gradle sync to finish.
+5. Create an emulator in **Device Manager**, or connect a phone with USB debugging on.
+6. Click **Run**. On first launch the app loads 5 sample students.
+
+If the sample data does not appear, uninstall the app from the emulator and run again.
+
+## Team rules
+- Never push directly to `main`. Use a pull request.
+- Every PR needs one approval from the assigned reviewer.
+- Pull the latest `main` before each work session.
