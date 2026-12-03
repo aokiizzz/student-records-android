@@ -19,7 +19,7 @@ Built with Kotlin, Jetpack Compose and Room, as a Git & GitHub team collaboratio
 - Room (local SQLite database)
 - Git and GitHub (version control and pull requests)
 
-Team motto: TBD
+Team motto: Clean code, smooth merges.
 
 ## Screenshot
 _Coming soon. Added after the final merge.
