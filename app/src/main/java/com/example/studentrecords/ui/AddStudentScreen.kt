@@ -111,3 +111,14 @@ fun AddStudentScreen(
         }
     }
 }
+
+
+@androidx.compose.ui.tooling.preview.Preview(showBackground = true)
+@Composable
+fun AddStudentScreenPreview() {
+    MaterialTheme {
+        Surface {
+            // Preview placeholder for layout check
+        }
+    }
+}
