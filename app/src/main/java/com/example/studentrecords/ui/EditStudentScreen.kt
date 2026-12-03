@@ -9,6 +9,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.studentrecords.StudentViewModel
 import com.example.studentrecords.data.Student
+import com.example.studentrecords.util.validateStudent
 
 @Composable
 fun EditStudentScreen(viewModel: StudentViewModel, studentId: Int, onDone: () -> Unit) {
@@ -16,6 +17,17 @@ fun EditStudentScreen(viewModel: StudentViewModel, studentId: Int, onDone: () ->
     var name by remember { mutableStateOf("") }
     var course by remember { mutableStateOf("") }
     var yearText by remember { mutableStateOf("") }
+    var error by remember { mutableStateOf<String?>(null) }
+    var showDelete by remember { mutableStateOf(false) }
+
+    LaunchedEffect(studentId) {
+        viewModel.getStudent(studentId)?.let {
+            student = it
+            name = it.name
+            course = it.course
+            yearText = it.yearLevel.toString()
+        }
+    }
 
     Column(
         modifier = Modifier.systemBarsPadding().padding(16.dp),
@@ -42,13 +54,45 @@ fun EditStudentScreen(viewModel: StudentViewModel, studentId: Int, onDone: () ->
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             modifier = Modifier.fillMaxWidth()
         )
-    }
-    LaunchedEffect(studentId) {
-        viewModel.getStudent(studentId)?.let {
-            student = it
-            name = it.name
-            course = it.course
-            yearText = it.yearLevel.toString()
+
+        error?.let {
+            Text(it, color = MaterialTheme.colorScheme.error)
         }
+
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(onClick = {
+                val message = validateStudent(name, course, yearText)
+                if (message != null) {
+                    error = message
+                } else {
+                    student?.let {
+                        viewModel.updateStudent(
+                            it.copy(
+                                name = name.trim(),
+                                course = course.trim(),
+                                yearLevel = yearText.trim().toInt()
+                            )
+                        )
+                    }
+                    onDone()
+                }
+            }) { Text("Save") }
+
+            OutlinedButton(onClick = onDone) { Text("Cancel") }
+
+            OutlinedButton(onClick = { showDelete = true }) { Text("Delete") }
+        }
+    }
+
+    if (showDelete) {
+        DeleteConfirmDialog(
+            studentName = name,
+            onConfirm = {
+                student?.let { viewModel.deleteStudent(it) }
+                showDelete = false
+                onDone()
+            },
+            onDismiss = { showDelete = false }
+        )
     }
 }
