@@ -43,4 +43,12 @@ fun EditStudentScreen(viewModel: StudentViewModel, studentId: Int, onDone: () ->
             modifier = Modifier.fillMaxWidth()
         )
     }
+    LaunchedEffect(studentId) {
+        viewModel.getStudent(studentId)?.let {
+            student = it
+            name = it.name
+            course = it.course
+            yearText = it.yearLevel.toString()
+        }
+    }
 }
