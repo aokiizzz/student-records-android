@@ -20,6 +20,7 @@ Built with Kotlin, Jetpack Compose and Room, as a Git & GitHub team collaboratio
 - Git and GitHub (version control and pull requests)
 
 Team motto: Code together, grow together.
+Team motto: Clean code, smooth merges.
 Team motto: God is Good
 
 ## Screenshot
