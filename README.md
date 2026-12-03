@@ -19,6 +19,7 @@ Built with Kotlin, Jetpack Compose and Room, as a Git & GitHub team collaboratio
 - Room (local SQLite database)
 - Git and GitHub (version control and pull requests)
 
+Team motto: Clean code, smooth merges.
 Team motto: God is Good
 
 ## Screenshot
